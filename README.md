@@ -379,3 +379,7 @@ Template. The packaging format and original service skeleton derive from the
 [PipePipe Plugin Template](https://github.com/InfinityLoop1308/PipePipePluginTemplate/tree/91950887dfd173263ecacfc466437a33777d242d);
 native SDK integration and signing are WizeStream additions. This community plugin is not an
 official PornHub product.
+
+### Kiosk localization and freshness
+
+The kiosk sends the selected language and content country as a standard HTTP language preference, and scopes continuation tokens to that preference. This is a locale hint, not a verified provider-side country selector or browser-personalization API. The provider can ignore it. No IP spoofing, cookies, age-verification or geographic bypass is introduced. Existing kiosk identities and stream metadata caching are unchanged. Old unscoped saved continuations require a first-page refresh. Hosts with the new plugin kiosk freshness policy revalidate visible idle listings independently of media metadata; provider homepage parity remains unverified.

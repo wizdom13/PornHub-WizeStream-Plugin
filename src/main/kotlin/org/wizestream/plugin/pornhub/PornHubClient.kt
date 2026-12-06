@@ -25,9 +25,9 @@ internal class PornHubClient(
 ) {
     private val requests = PornHubRequests(downloader, timeoutMillis)
 
-    fun getPage(url: String): Document {
+    fun getPage(url: String, languagePreference: String = "en-US,en;q=0.8"): Document {
         val requestUrl = PornHubUrls.siteUrl(url)
-        val response = requests.get(requestUrl, headers(PornHubUrls.BASE_URL + "/"))
+        val response = requests.get(requestUrl, headers(PornHubUrls.BASE_URL + "/") + mapOf("Accept-Language" to listOf(languagePreference)))
         val body = boundedBody(response)
         val finalUrl = response.latestUrl().ifBlank { requestUrl }
         PornHubUrls.siteUrl(finalUrl)
