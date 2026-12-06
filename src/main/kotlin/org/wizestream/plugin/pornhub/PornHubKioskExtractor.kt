@@ -15,21 +15,23 @@ class PornHubKioskExtractor(
     kioskId: String
 ) : KioskExtractor<StreamInfoItem>(service, handler, kioskId) {
     private lateinit var document: Document
+    private val requestLocale by lazy { KioskRequestLocale.capture(NewPipe.getPreferredLocalization(), NewPipe.getPreferredContentCountry()) }
 
     override fun getName(): String = PornHubService.VIDEOS_KIOSK
 
     override fun onFetchPage(downloader: Downloader) {
-        document = PornHubClient(downloader).getPage(url)
+        document = PornHubClient(downloader).getPage(url, requestLocale.acceptLanguage)
     }
 
     override fun getInitialPage(): InfoItemsPage<StreamInfoItem> {
         assertPageFetched()
-        return PornHubCatalog.parse(document, url, serviceId, "videoCategory")
+        return requestLocale.bind(PornHubCatalog.parse(document, url, serviceId, "videoCategory"))
     }
 
     override fun getPage(page: Page): InfoItemsPage<StreamInfoItem> {
+        requestLocale.requireMatching(page)
         val nextUrl = PornHubCatalog.validateContinuation(page.url, url)
-        val nextDocument = PornHubClient(NewPipe.getDownloader()).getPage(nextUrl)
-        return PornHubCatalog.parse(nextDocument, nextUrl, serviceId, "videoCategory")
+        val nextDocument = PornHubClient(NewPipe.getDownloader()).getPage(nextUrl, requestLocale.acceptLanguage)
+        return requestLocale.bind(PornHubCatalog.parse(nextDocument, nextUrl, serviceId, "videoCategory"))
     }
 }

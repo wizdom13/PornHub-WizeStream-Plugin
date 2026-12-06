@@ -26,6 +26,15 @@ class PornHubClientTest {
     private val metadataUrl = PornHubUrls.BASE_URL + "/video/get_media?s=fixture%2Fsignature"
 
     @Test
+    fun `explicit kiosk language preference does not add credentials`() {
+        val downloader = RecordingDownloader { response("<html><title>Fixture page</title></html>", latestUrl = "") }
+        PornHubClient(downloader).getPage(watchUrl, "fr-CA,fr;q=0.8")
+        val request = downloader.requests.single()
+        assertEquals(listOf("fr-CA,fr;q=0.8"), request.headers()["Accept-Language"])
+        assertNoCredentials(request)
+    }
+
+    @Test
     fun `page requests use the host downloader and explicit public request headers`() {
         val downloader = RecordingDownloader { response("<html><title>Fixture page</title></html>", latestUrl = "") }
         val document = PornHubClient(downloader).getPage("$watchUrl#t=12")
