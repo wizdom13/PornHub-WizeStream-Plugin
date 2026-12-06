@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  WIZESTREAM_HOST_COMMIT: 68432a57853aa2c0ffdbe4f7c163c2fedd01c18e
+  WIZESTREAM_HOST_COMMIT: a805da767e2fc90cdc40d1ac1a7d23cf78a08a74
 
 jobs:
   build-and-test:

@@ -4,8 +4,8 @@ A Kotlin service plugin implementing **native WizeStream plugin API 2.0**. It ad
 to WizeStream's service selector and uses the host's networking, search results, local playlists
 and player.
 
-- **Plugin:** `org.wizestream.plugin.pornhub`, version **1.0.6** (`versionCode: 7`).
-- **Host:** WizeStream **1.52.2 or newer** (`versionCode: 1052002`), on Android **7/API 24 or newer**.
+- **Plugin:** `org.wizestream.plugin.pornhub`, version **1.1.0** (`versionCode: 9`).
+- **Host:** WizeStream with `kiosk-filters` (version code at least `1063000`), Android **7/API 24 or newer**.
 - **Contract:** `host: "wizestream"`, `apiVersion: "2.0"`.
 - **Access:** public, anonymous responses; no API key or account credentials are required.
 - **Audience:** adults only. The generated repository entry has **`nsfw: true`**, and extracted
@@ -383,3 +383,7 @@ official PornHub product.
 ### Kiosk localization and freshness
 
 The kiosk sends the selected language and content country as a standard HTTP language preference, and scopes continuation tokens to that preference. This is a locale hint, not a verified provider-side country selector or browser-personalization API. The provider can ignore it. No IP spoofing, cookies, age-verification or geographic bypass is introduced. Existing kiosk identities and stream metadata caching are unchanged. Old unscoped saved continuations require a first-page refresh. Hosts with the new plugin kiosk freshness policy revalidate visible idle listings independently of media metadata; provider homepage parity remains unverified.
+
+### Discovery filter compatibility (candidate)
+
+The native optional filter contract accepts one complete, provider-published discovery listing at a time. Only same-provider first-page listing alternatives with bounded known filter parameters are accepted; arbitrary destinations and guessed combinations are rejected. Options are searchable and short-lived in memory. Existing request, availability and pagination validation is unchanged. Neutral fixture coverage is included; actual provider navigation and host capability acceptance remain unverified. CI uses exact candidate host commit `a805da767e2fc90cdc40d1ac1a7d23cf78a08a74`. Do not merge/publish until host capability and provider acceptance are complete.

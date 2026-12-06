@@ -9,6 +9,11 @@ import org.schabi.newpipe.extractor.comments.CommentsExtractor
 import org.schabi.newpipe.extractor.exceptions.ExtractionException
 import org.schabi.newpipe.extractor.exceptions.ParsingException
 import org.schabi.newpipe.extractor.kiosk.KioskList
+import org.schabi.newpipe.extractor.kiosk.KioskExtractor
+import org.schabi.newpipe.extractor.plugin.KioskBrowseRequest
+import org.schabi.newpipe.extractor.plugin.KioskFilterGroup
+import org.schabi.newpipe.extractor.plugin.KioskFilterOptionsPage
+import org.schabi.newpipe.extractor.plugin.KioskFilterProvider
 import org.schabi.newpipe.extractor.linkhandler.LinkHandler
 import org.schabi.newpipe.extractor.linkhandler.LinkHandlerFactory
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
@@ -27,7 +32,20 @@ class PornHubService(id: Int) : StreamingService(
     id,
     "PornHub",
     listOf(ServiceInfo.MediaCapability.VIDEO)
-) {
+), KioskFilterProvider {
+    private val discoveryFilters = PornHubKioskFilters()
+
+    override fun describeKiosk(request: KioskBrowseRequest): List<KioskFilterGroup> = discoveryFilters.groups(request)
+
+    override fun searchKioskOptions(request: KioskBrowseRequest, groupId: String, query: String, cursor: String?): KioskFilterOptionsPage =
+        discoveryFilters.options(request, groupId, query, cursor)
+
+    override fun createFilteredKiosk(request: KioskBrowseRequest): KioskExtractor<*> {
+        val target = discoveryFilters.selectedUrl(request)
+        val handler = ListLinkHandler(target, target, request.kioskId, emptyList(), emptyList())
+        return PornHubKioskExtractor(this, handler, request.kioskId, KioskRequestLocale.capture(request.localization, request.contentCountry))
+    }
+
     override fun getBaseUrl(): String = PornHubUrls.BASE_URL
 
     // The service publishes expiring media URLs. Avoid the host's one-hour default cache.

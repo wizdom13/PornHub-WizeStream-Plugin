@@ -9,13 +9,18 @@ import org.schabi.newpipe.extractor.kiosk.KioskExtractor
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
-class PornHubKioskExtractor(
+class PornHubKioskExtractor internal constructor(
     service: PornHubService,
     handler: ListLinkHandler,
-    kioskId: String
+    kioskId: String,
+    private val fixedLocale: KioskRequestLocale?
 ) : KioskExtractor<StreamInfoItem>(service, handler, kioskId) {
+    constructor(service: PornHubService, handler: ListLinkHandler, kioskId: String) : this(service, handler, kioskId, null)
+
     private lateinit var document: Document
-    private val requestLocale by lazy { KioskRequestLocale.capture(NewPipe.getPreferredLocalization(), NewPipe.getPreferredContentCountry()) }
+    private val requestLocale by lazy {
+        fixedLocale ?: KioskRequestLocale.capture(NewPipe.getPreferredLocalization(), NewPipe.getPreferredContentCountry())
+    }
 
     override fun getName(): String = PornHubService.VIDEOS_KIOSK
 
