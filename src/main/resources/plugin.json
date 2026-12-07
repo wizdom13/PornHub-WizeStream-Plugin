@@ -1,14 +1,16 @@
 {
   "pluginId": "org.wizestream.plugin.pornhub",
   "name": "PornHub",
-  "versionCode": 8,
-  "versionName": "1.0.7",
+  "versionCode": 9,
+  "versionName": "1.1.0",
   "host": "wizestream",
   "apiVersion": "2.0",
   "icon": "icon.png",
-  "minHostVersionCode": 1052002,
+  "minHostVersionCode": 1063000,
   "minAndroidSdk": 24,
-  "requiredCapabilities": [],
+  "requiredCapabilities": [
+    "kiosk-filters"
+  ],
   "author": "WizeStream",
   "entryClass": "org.wizestream.plugin.pornhub.PornHubPlugin",
   "description": "Native WizeStream service for public PornHub videos. Adults only.",
