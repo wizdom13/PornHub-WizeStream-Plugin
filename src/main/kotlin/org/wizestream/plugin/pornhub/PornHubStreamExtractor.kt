@@ -211,6 +211,7 @@ class PornHubStreamExtractor(service: PornHubService, linkHandler: LinkHandler) 
             .orEmpty()
     override fun getTextualUploadDate(): String? = schema.getString("uploadDate")?.takeIf(String::isNotBlank)
     override fun getUploadDate(): DateWrapper? = PornHubPlayerData.date(textualUploadDate)?.let(::DateWrapper)
+    override fun getTags(): List<String> = PornHubTagMetadata.read(page, schema)
     override fun getAgeLimit(): Int = 18
     override fun getHost(): String = "pornhub.com"
     override fun getStreamType(): StreamType = StreamType.VIDEO_STREAM

@@ -14,6 +14,11 @@ import org.schabi.newpipe.extractor.plugin.KioskBrowseRequest
 import org.schabi.newpipe.extractor.plugin.KioskFilterGroup
 import org.schabi.newpipe.extractor.plugin.KioskFilterOptionsPage
 import org.schabi.newpipe.extractor.plugin.KioskFilterProvider
+import org.schabi.newpipe.extractor.plugin.TagCatalogProvider
+import org.schabi.newpipe.extractor.plugin.TagQueryContext
+import org.schabi.newpipe.extractor.plugin.TagBrowseRequest
+import org.schabi.newpipe.extractor.plugin.TagContentRequest
+import org.schabi.newpipe.extractor.plugin.TagOptionsRequest
 import org.schabi.newpipe.extractor.linkhandler.LinkHandler
 import org.schabi.newpipe.extractor.linkhandler.LinkHandlerFactory
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
@@ -32,8 +37,14 @@ class PornHubService(id: Int) : StreamingService(
     id,
     "PornHub",
     listOf(ServiceInfo.MediaCapability.VIDEO)
-), KioskFilterProvider {
+), KioskFilterProvider, TagCatalogProvider {
     private val discoveryFilters = PornHubKioskFilters()
+    private val tagCatalog = PornHubTagCatalog(id, discoveryFilters::tagChoices, ::createFilteredKiosk)
+
+    override fun getTagCapabilities(context: TagQueryContext) = tagCatalog.getTagCapabilities(context)
+    override fun getTags(request: TagBrowseRequest, cursor: String?) = tagCatalog.getTags(request, cursor)
+    override fun getTagContent(request: TagContentRequest, cursor: String?) = tagCatalog.getTagContent(request, cursor)
+    override fun searchTagOptions(request: TagOptionsRequest, cursor: String?) = tagCatalog.searchTagOptions(request, cursor)
 
     override fun describeKiosk(request: KioskBrowseRequest): List<KioskFilterGroup> = discoveryFilters.groups(request)
 

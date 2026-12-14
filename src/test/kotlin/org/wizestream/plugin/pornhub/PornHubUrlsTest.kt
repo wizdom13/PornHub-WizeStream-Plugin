@@ -283,7 +283,7 @@ class PornHubUrlsTest {
         assertTrue(PluginManifest.isValidPluginId(manifest.pluginId))
         assertTrue(manifest.minHostVersionCode >= 1052002)
         assertTrue(manifest.minAndroidSdk >= 24)
-        assertEquals(listOf("kiosk-filters"), manifest.requiredCapabilities)
+        assertEquals(listOf("kiosk-filters", "tag-catalog"), manifest.requiredCapabilities)
         val entryClass = Class.forName(manifest.entryClass)
         assertTrue(WizeStreamPlugin::class.java.isAssignableFrom(entryClass))
         assertNotNull(entryClass.getConstructor().newInstance())
