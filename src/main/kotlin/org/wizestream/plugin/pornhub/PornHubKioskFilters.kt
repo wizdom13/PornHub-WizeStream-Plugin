@@ -50,6 +50,14 @@ internal class PornHubKioskFilters {
         return selected.singleOrNull()
     }
 
+    /** Only observed tag-specific routes qualify for the native Tags contract. */
+    fun tagChoices(request: KioskBrowseRequest): List<Choice> = catalog(request).filter { choice ->
+        runCatching {
+            val parameters = PornHubUrls.parameters(URI(choice.url)).map { it.first }.toSet() - "page"
+            parameters.size == 1 && parameters.single() in setOf("tag", "tags")
+        }.getOrDefault(false)
+    }
+
     private fun catalog(request: KioskBrowseRequest): List<Choice> {
         val language = KioskRequestLocale.capture(request.localization, request.contentCountry).acceptLanguage
         val now = System.nanoTime()

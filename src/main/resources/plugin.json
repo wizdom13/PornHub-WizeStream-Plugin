@@ -9,7 +9,7 @@
   "minHostVersionCode": 1063000,
   "minAndroidSdk": 24,
   "requiredCapabilities": [
-    "kiosk-filters"
+    "kiosk-filters", "tag-catalog"
   ],
   "author": "WizeStream",
   "entryClass": "org.wizestream.plugin.pornhub.PornHubPlugin",
