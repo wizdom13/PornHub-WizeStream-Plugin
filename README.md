@@ -4,8 +4,8 @@ A Kotlin service plugin implementing **native WizeStream plugin API 2.0**. It ad
 to WizeStream's service selector and uses the host's networking, search results, local playlists
 and player.
 
-- **Plugin:** `org.wizestream.plugin.pornhub`, version **1.1.0** (`versionCode: 9`).
-- **Host:** WizeStream with `kiosk-filters` (version code at least `1063000`), Android **7/API 24 or newer**.
+- **Plugin:** `org.wizestream.plugin.pornhub`, version **1.2.0** (`versionCode: 10`).
+- **Host:** WizeStream with `kiosk-filters` and `tag-catalog` (version code at least `1063000`), Android **7/API 24 or newer**. Version 1.2.0 requires a qualified host release that advertises `tag-catalog`.
 - **Contract:** `host: "wizestream"`, `apiVersion: "2.0"`.
 - **Access:** public, anonymous responses; no API key or account credentials are required.
 - **Audience:** adults only. The generated repository entry has **`nsfw: true`**, and extracted

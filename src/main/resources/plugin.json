@@ -1,8 +1,8 @@
 {
   "pluginId": "org.wizestream.plugin.pornhub",
   "name": "PornHub",
-  "versionCode": 9,
-  "versionName": "1.1.0",
+  "versionCode": 10,
+  "versionName": "1.2.0",
   "host": "wizestream",
   "apiVersion": "2.0",
   "icon": "icon.png",
